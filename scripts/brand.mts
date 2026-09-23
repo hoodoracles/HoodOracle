@@ -174,6 +174,7 @@ const TARGETS: Target[] = [
   { page: "post-morpho-stack", out: "post-morpho-stack", width: 1600, height: 900 },
   { page: "post-morpho-weekend", out: "post-morpho-weekend", width: 1600, height: 900 },
   { page: "post-morpho-steps", out: "post-morpho-steps", width: 1600, height: 900 },
+  { page: "post-weekend-life", out: "post-weekend-life", width: 1600, height: 900 },
 ];
 
 const only = process.argv[2];
