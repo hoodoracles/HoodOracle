@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      /* 1600x900 in-feed post. One feature: getPriceIfTraded, drawn across the
+         weekend it exists for. Timeline runs Fri 09:30 to Mon 16:00 ET, 78.5h;
+         every left/width below is hours / 78.5. */
+      .canvas {
+        width: 1600px;
+        height: 900px;
+        padding: 84px 96px 72px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .wordmark {
+        font-size: 44px;
+      }
+      .eyebrow {
+        font-size: 15px;
+        letter-spacing: 0.2em;
+      }
+      h1 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 96px;
+        line-height: 1.02;
+        letter-spacing: -0.026em;
+        margin: 52px 0 0;
+        color: var(--ink);
+      }
+      .lede {
+        font-size: 27px;
+        line-height: 1.4;
+        color: var(--ink-2);
+        margin-top: 22px;
+        max-width: 44ch;
+      }
+
+      /* ── the weekend ─────────────────────────────────────────────────── */
+      .tl {
+        margin-top: auto;
+        position: relative;
+        height: 262px;
+      }
+      .days,
+      .track,
+      .seglabels {
+        position: absolute;
+        left: 0;
+        right: 0;
+      }
+      .days {
+        top: 0;
+        height: 18px;
+      }
+      .days span {
+        position: absolute;
+        transform: translateX(-50%);
+        font-family: var(--mono);
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        color: var(--ink-3);
+      }
+      .tick {
+        position: absolute;
+        top: 26px;
+        height: 44px;
+        width: 1px;
+        background: var(--line);
+      }
+      .track {
+        top: 41px;
+        height: 14px;
+      }
+      .seg {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: 7px;
+      }
+      .seg.traded {
+        background: var(--ink);
+      }
+      .seg.model {
+        background: repeating-linear-gradient(
+          135deg,
+          var(--ink-4) 0 2px,
+          transparent 2px 9px
+        );
+        border: 1.5px solid var(--ink-4);
+        left: calc(8.28% + 6px);
+        width: calc(83.44% - 12px);
+      }
+      .seglabels {
+        top: 70px;
+        height: 20px;
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .seglabels span {
+        position: absolute;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        color: var(--ink-2);
+      }
+      .seglabels .gap {
+        color: var(--ink-3);
+      }
+      .pin {
+        position: absolute;
+        top: 36px;
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 3px solid var(--ink);
+      }
+      .stem {
+        position: absolute;
+        top: 62px;
+        height: 64px;
+        width: 2px;
+        margin-left: -1px;
+        background: var(--ink-3);
+      }
+      .call {
+        position: absolute;
+        top: 132px;
+        font-family: var(--mono);
+        font-size: 21px;
+        line-height: 1.5;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .call .when {
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        color: var(--ink-3);
+        margin-bottom: 6px;
+      }
+      .call .no {
+        color: var(--q-vwide);
+        font-weight: 600;
+      }
+      .call .yes {
+        font-weight: 600;
+      }
+
+      .foot {
+        margin-top: 34px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        font-family: var(--mono);
+        font-size: 16px;
+        color: var(--ink-3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="graticule"></div>
+
+      <div class="top" style="position: relative">
+        <div class="lockup">
+          <img class="mark" src="mark.svg" width="58" height="58" alt="" />
+          <span class="wordmark">hoodoracle</span>
+        </div>
+        <div class="eyebrow">One feature · getPriceIfTraded</div>
+      </div>
+
+      <h1 style="position: relative">No liquidation on a guess.</h1>
+      <div class="lede" style="position: relative">
+        Every quote says whether it was traded or modelled. The liquidation
+        path only accepts the first kind.
+      </div>
+
+      <div class="tl">
+        <div class="days">
+          <span style="left: 9.24%">FRI</span>
+          <span style="left: 33.76%">SAT</span>
+          <span style="left: 64.33%">SUN</span>
+          <span style="left: 89.81%">MON</span>
+        </div>
+        <i class="tick" style="left: 18.47%"></i>
+        <i class="tick" style="left: 49.04%"></i>
+        <i class="tick" style="left: 79.62%"></i>
+
+        <div class="track">
+          <i class="seg traded" style="left: 0; width: 8.28%"></i>
+          <i class="seg model"></i>
+          <i class="seg traded" style="left: 91.72%; width: 8.28%"></i>
+        </div>
+
+        <div class="seglabels">
+          <span style="left: 4.14%">traded</span>
+          <span class="gap" style="left: 64.33%">stock shut · no live print for 65h 30m</span>
+          <span style="left: 95.86%">traded</span>
+        </div>
+
+        <!-- Sat 14:00 ET = 28.5h in; Mon 10:00 ET = 72.5h in. -->
+        <i class="pin" style="left: 36.31%"></i>
+        <i class="stem" style="left: 36.31%"></i>
+        <div class="call" style="left: calc(36.31% - 14px)">
+          <div class="when">SAT 14:00 ET</div>
+          <div>getPriceIfTraded("HOOD", 50)</div>
+          <div>→ <span class="no">reverts: "not a live print"</span></div>
+        </div>
+
+        <i class="pin" style="left: 92.36%"></i>
+        <i class="stem" style="left: 92.36%"></i>
+        <div class="call" style="right: 0; text-align: right">
+          <div class="when">MON 10:00 ET</div>
+          <div>getPriceIfTraded("HOOD", 50)</div>
+          <div>→ <span class="yes">returns the live print</span></div>
+        </div>
+      </div>
+
+      <div class="foot" style="position: relative">
+        <span>HoodOracle · Robinhood Chain</span>
+        <span>hoodoracle.org</span>
+      </div>
+    </div>
+  </body>
+</html>
