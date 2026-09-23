@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      /* 1600x900 — an in-feed post image. X shows a single image at 16:9, so
+         nothing is cropped. Read on a phone at about a third of this width:
+         one sentence, one piece of evidence, three numbers. */
+      .canvas {
+        width: 1600px;
+        height: 900px;
+        padding: 84px 96px 76px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .wordmark {
+        font-size: 44px;
+      }
+      .eyebrow {
+        font-size: 15px;
+        letter-spacing: 0.2em;
+      }
+      h1 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 92px;
+        line-height: 1.04;
+        letter-spacing: -0.024em;
+        margin: 58px 0 0;
+        color: var(--ink);
+      }
+
+      /* The evidence: what the SDK now says to the quote that sat on chain. */
+      .term {
+        margin-top: 44px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 24px 30px;
+        font-family: var(--mono);
+        font-size: 23px;
+        line-height: 1.55;
+        color: var(--ink);
+        max-width: 1060px;
+      }
+      .term .in {
+        color: var(--ink-3);
+      }
+      .term .age {
+        color: var(--q-vwide);
+        font-weight: 600;
+      }
+
+      .foot {
+        margin-top: auto;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 28px;
+      }
+      .figs {
+        display: flex;
+        gap: 72px;
+      }
+      .k {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        margin-bottom: 10px;
+      }
+      .v {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 50px;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+      .s {
+        font-family: var(--sans);
+        font-size: 17px;
+        color: var(--ink-2);
+        margin-top: 10px;
+      }
+      .url {
+        font-family: var(--mono);
+        font-size: 17px;
+        color: var(--ink-3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="graticule"></div>
+
+      <div class="top" style="position: relative">
+        <div class="lockup">
+          <img class="mark" src="mark.svg" width="58" height="58" alt="" />
+          <span class="wordmark">hoodoracle</span>
+        </div>
+        <div class="eyebrow">Fix · 23 Sep 2026</div>
+      </div>
+
+      <h1 style="position: relative">
+        A stale print no longer<br />reads as live.
+      </h1>
+
+      <div class="term" style="position: relative">
+        <div class="in">&gt; await oracle.price("HOOD")</div>
+        <div>
+          QuoteRejected: hoodoracle: HOOD rejected — quote is
+          <span class="age">151076s</span> old,
+        </div>
+        <div>older than the 1800s limit</div>
+      </div>
+
+      <div class="foot" style="position: relative">
+        <div class="figs">
+          <div>
+            <div class="k">/api/health</div>
+            <div class="v">503</div>
+            <div class="s">when the chain stops updating</div>
+          </div>
+          <div>
+            <div class="k">SDK default</div>
+            <div class="v">30 min</div>
+            <div class="s">oldest live print it accepts</div>
+          </div>
+          <div>
+            <div class="k">Relayer</div>
+            <div class="v">15 min</div>
+            <div class="s">heartbeat while the tape is open</div>
+          </div>
+        </div>
+        <div class="url">hoodoracle.org</div>
+      </div>
+    </div>
+  </body>
+</html>
