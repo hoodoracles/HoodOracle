@@ -171,6 +171,9 @@ const TARGETS: Target[] = [
   // In-feed post image, 16:9 so X shows it uncropped.
   { page: "post-stale-print", out: "post-stale-print", width: 1600, height: 900 },
   { page: "post-no-guess", out: "post-no-guess", width: 1600, height: 900 },
+  { page: "post-morpho-stack", out: "post-morpho-stack", width: 1600, height: 900 },
+  { page: "post-morpho-weekend", out: "post-morpho-weekend", width: 1600, height: 900 },
+  { page: "post-morpho-steps", out: "post-morpho-steps", width: 1600, height: 900 },
 ];
 
 const only = process.argv[2];

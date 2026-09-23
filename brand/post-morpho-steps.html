@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      /* 1600x900. Thread image 3 of 3: the three calls, as run on mainnet
+         by scripts/deploy-feed.mts. */
+      .canvas {
+        width: 1600px;
+        height: 900px;
+        padding: 84px 96px 72px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top { display: flex; align-items: center; justify-content: space-between; }
+      .lockup { display: flex; align-items: center; gap: 16px; }
+      .wordmark { font-size: 44px; }
+      .eyebrow { font-size: 15px; letter-spacing: 0.2em; }
+      h1 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 84px;
+        line-height: 1.02;
+        letter-spacing: -0.024em;
+        margin: 46px 0 0;
+      }
+
+      .lede { font-size: 26px; line-height: 1.4; color: var(--ink-2); margin-top: 16px; }
+      .steps { margin-top: 34px; display: grid; gap: 16px; }
+      .step {
+        display: grid;
+        grid-template-columns: 56px 1fr 330px;
+        gap: 22px;
+        align-items: center;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 18px 24px;
+      }
+      .num {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        display: grid;
+        place-items: center;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 18px;
+      }
+      code {
+        font-family: var(--mono);
+        font-size: 19px;
+        line-height: 1.45;
+        color: var(--ink);
+        white-space: pre;
+      }
+      code .c { color: var(--ink-3); }
+      .res { font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--ink-3); text-align: right; }
+      .res b { display: block; color: var(--ink); font-weight: 500; font-size: 16px; }
+
+      .foot {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        font-family: var(--mono);
+        font-size: 16px;
+        color: var(--ink-3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="graticule"></div>
+
+      <div class="top" style="position: relative">
+        <div class="lockup">
+          <img class="mark" src="mark.svg" width="58" height="58" alt="" />
+          <span class="wordmark">hoodoracle</span>
+        </div>
+        <div class="eyebrow">Integration · Morpho · 3 / 3</div>
+      </div>
+
+      <h1 style="position: relative">Three calls. One live market.</h1>
+      <div class="lede" style="position: relative">The same three calls any lender on Robinhood Chain can make today.</div>
+
+      <div class="steps" style="position: relative">
+        <div class="step">
+          <div class="num">1</div>
+          <code>new HoodOracleFeed(HOOD_ORACLE, "NVDA", NVDA_TOKEN,
+                   30 minutes, 100, true)  <span class="c">// live prints only</span></code>
+          <div class="res"><b>feed 0x334f…a719</b>verified on Blockscout</div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <code>factory.createMorphoChainlinkOracleV2(
+    0, 1, feed, 0, 18,  0, 1, 0, 0, 6,  salt)</code>
+          <div class="res"><b>oracle 0xc65d…8604</b>Morpho's factory, unchanged</div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <code>morpho.createMarket(USDG, NVDA_TOKEN, oracle,
+                    AdaptiveCurveIrm, 0.77e18)</code>
+          <div class="res"><b>market 0x1484…a2c4</b>USDG / NVDA, 77% LLTV</div>
+        </div>
+      </div>
+
+      <div class="foot" style="position: relative">
+        <span>npm run deploy:feed · rehearsed on a mainnet fork first · ~1.5M gas total</span>
+        <span>hoodoracle.org/integrate</span>
+      </div>
+    </div>
+  </body>
+</html>

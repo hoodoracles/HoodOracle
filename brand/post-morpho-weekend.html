@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      /* 1600x900. Thread image 2 of 3: the mainnet-fork weekend, as a
+         two-column comparison. Figures from test/MorphoForkDemo.t.sol. */
+      .canvas {
+        width: 1600px;
+        height: 900px;
+        padding: 84px 96px 72px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top { display: flex; align-items: center; justify-content: space-between; }
+      .lockup { display: flex; align-items: center; gap: 16px; }
+      .wordmark { font-size: 44px; }
+      .eyebrow { font-size: 15px; letter-spacing: 0.2em; }
+      h1 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 84px;
+        line-height: 1.02;
+        letter-spacing: -0.024em;
+        margin: 46px 0 0;
+      }
+
+      .cmp {
+        margin-top: 40px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 360px 1fr 1fr;
+        border-top: 1px solid var(--line);
+      }
+      .row:first-child { border-top: 0; }
+      .row > div { padding: 26px 28px; }
+      .row.head > div {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        background: var(--line-2);
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+      .when { font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--ink); }
+      .when small { display: block; font-family: var(--sans); font-weight: 400; font-size: 18px; color: var(--ink-3); margin-top: 4px; }
+      .cell { font-size: 22px; line-height: 1.35; color: var(--ink-2); }
+      .cell b { display: block; font-family: var(--mono); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+      .bad b { color: var(--q-vwide); }
+      .good b { color: var(--q-tight); }
+      .hold b { color: var(--q-wide); }
+      .dim b { color: var(--ink-4); }
+
+      .foot {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        font-family: var(--mono);
+        font-size: 15px;
+        color: var(--ink-3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="graticule"></div>
+
+      <div class="top" style="position: relative">
+        <div class="lockup">
+          <img class="mark" src="mark.svg" width="58" height="58" alt="" />
+          <span class="wordmark">hoodoracle</span>
+        </div>
+        <div class="eyebrow">Integration · Morpho · 2 / 3</div>
+      </div>
+
+      <h1 style="position: relative">Same weekend. Two oracles.</h1>
+
+      <div class="cmp" style="position: relative">
+        <div class="row head">
+          <div>10 NVDA · 1,720 USDG debt</div>
+          <div>Plain price feed</div>
+          <div>hoodoracle feed</div>
+        </div>
+        <div class="row">
+          <div class="when">SAT 12:00 ET<small>Tape shut. Model says –4%</small></div>
+          <div class="cell bad"><b>Liquidated</b>on a model price: 8.402 of 10 NVDA gone</div>
+          <div class="cell hold"><b>Refused</b>liquidate() reverts NotLivePrint. repay() still works</div>
+        </div>
+        <div class="row">
+          <div class="when">MON 09:30 ET<small>First real print: –1%</small></div>
+          <div class="cell dim"><b>Already gone</b>the model was 3% too pessimistic</div>
+          <div class="cell good"><b>Healthy</b>LTV 74.9%. Never liquidatable</div>
+        </div>
+        <div class="row">
+          <div class="when">MON 10:15 ET<small>A real fall: –6%</small></div>
+          <div class="cell dim"><b>—</b></div>
+          <div class="cell good"><b>Liquidated on a print</b>at a traded price. No free pass</div>
+        </div>
+      </div>
+
+      <div class="foot" style="position: relative">
+        <span>Run on a Robinhood Chain mainnet fork: real Morpho, real NVDA token. Prices after Friday are a scenario.</span>
+        <span>hoodoracle.org</span>
+      </div>
+    </div>
+  </body>
+</html>
